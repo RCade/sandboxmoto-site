@@ -11,11 +11,12 @@ if (gallery) {
   const playbackBtn = gallery.querySelector("#playback");
   const prevBtn = gallery.querySelector("#previous");
   const nextBtn = gallery.querySelector("#next");
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const DURATION = 6000;
   let current = 0;
-  let playing = !motion.matches;
+  // The showcase always starts playing; the Pause button stops it. Under reduced motion the
+  // slide change is instant (no crossfade) instead of the slideshow being switched off.
+  let playing = true;
   let timer = null;
 
   function restartProgressAnimation(tab) {
@@ -107,11 +108,6 @@ if (gallery) {
         e.preventDefault();
         jumpTo(current - 1, true);
       }
-    });
-
-    motion.addEventListener("change", () => {
-      playing = !motion.matches;
-      schedule();
     });
 
     document.addEventListener("visibilitychange", schedule);
