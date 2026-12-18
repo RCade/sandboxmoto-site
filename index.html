@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1e0e07">
-  <meta name="description" content="Explore a vast desert-to-ocean VR sandbox at your own pace in Sand Box Moto for Meta Quest. Start solo on open dunes and discover buggies, Sea Motos, hang gliders, canyons, and hidden oases.">
+  <meta name="description" content="Explore a vast desert-to-ocean VR sandbox at your own pace in Sand Box Moto for Meta Quest. Ride a dirt bike or dune buggy across open dunes, canyons and hidden oases. Sea Moto and Hang Glider are coming soon.">
   <title>Sand Box Moto · Open-World VR Sandbox for Meta Quest</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sand Box Moto · Open-World VR Sandbox for Meta Quest">
-  <meta property="og:description" content="No lobbies. No timers. Roam miles of sculpted dunes, hidden salt oases, canyons, and turquoise surf at your own pace on Meta Quest.">
+  <meta property="og:description" content="No lobbies. No microtransactions. Roam miles of dunes, hidden oases, canyons and coastline at your own pace on Meta Quest. Private Alpha now.">
   <meta property="og:image" content="https://sandboxmoto.com/social-card.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +25,8 @@
       <img src="logo.webp" width="1017" height="359" alt="Sand Box Moto">
     </a>
     <nav class="topnav" aria-label="Primary">
-      <a class="nav-pill" href="#world">Explore the World ↓</a>
+      <a class="nav-link" href="#world">The World</a>
+      <a class="nav-pill" href="changelog.html">Changelog</a>
     </nav>
   </header>
 
@@ -34,12 +35,12 @@
       <div class="intro">
         <p class="eyebrow-pill">
           <span class="pulse-dot" aria-hidden="true"></span>
-          Coming to Meta Quest · 90+ FPS
+          Native 90 Hz on Quest 2 · Instant Boot · ~32 MB Install
         </p>
 
         <h1 id="title">
           <span>No lobbies.</span>
-          <span>No timers.</span>
+          <span>No microtransactions.</span>
           <span class="accent-line">Just the next ridge.</span>
         </h1>
 
@@ -56,17 +57,18 @@
           <span class="chip-sep" aria-hidden="true">·</span>
           <button type="button" class="vehicle-chip" data-jump="3">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16c3.5 0 11-1 17-5l-2.5-2.5-5.5 1-3-3H6.5l1.5 4-5 2.5z"/><path d="M2 20c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"/></svg>
-            Sea Moto
+            Sea Moto <span class="soon">Soon</span>
           </button>
           <span class="chip-sep" aria-hidden="true">·</span>
           <button type="button" class="vehicle-chip" data-jump="4">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5 22 5l-9.5 11.5z"/><path d="M12.5 16.5 9 9.5m3.5 7 4-8"/></svg>
-            Hang Glider
+            Hang Glider <span class="soon">Soon</span>
           </button>
         </div>
 
         <div class="hero-actions">
-          <a class="btn-primary" href="#world">Explore the World ↓</a>
+          <a class="btn-primary" href="changelog.html"><!--latest-release-->Alpha 0.1.0 · What&rsquo;s new<!--/latest-release--> →</a>
+          <a class="btn-ghost" href="#world">Explore the World ↓</a>
         </div>
       </div>
 
@@ -89,13 +91,13 @@
                alt="An orange tubular roll-cage dune buggy kicking up golden sand along a red-rock canyon rim overlooking desert dunes and a distant turquoise coastline">
           <img hidden src="preview-sea-moto.webp" width="1600" height="900"
                data-tab="Sea Moto"
-               data-vehicle="Sea Moto · Western Beach"
-               data-caption="Follow the dunes down to the beach and take to the waves."
+               data-vehicle="Sea Moto · Coming Soon"
+               data-caption="Concept art. Follow the dunes down to the beach and take to the waves in a future update."
                alt="A yellow Sea Moto personal watercraft banking across a turquoise ocean wave alongside golden coastal dunes where a dirt bike and dune buggy ride the shore">
           <img hidden src="preview-glider.webp" width="1600" height="900"
                data-tab="Hang Glider"
-               data-vehicle="Hang Glider · Over the Coast"
-               data-caption="Ride the warm ocean breeze high above the dunes, tire tracks, and coves."
+               data-vehicle="Hang Glider · Coming Soon"
+               data-caption="Concept art. Ride the warm ocean breeze high above the dunes and coves in a future update."
                alt="High-altitude view behind a red and tan hang glider banking steeply above sweeping golden sand dunes, tire tracks, and a curved turquoise ocean cove">
 
           <span class="concept-badge" title="Concept art shown until in-game screenshots are ready">Concept Art Preview</span>
@@ -131,12 +133,12 @@
           </button>
           <button type="button" role="tab" class="tab" aria-selected="false" data-index="3">
             <span class="tab-num">04</span>
-            <span class="tab-label">Sea Moto</span>
+            <span class="tab-label">Sea Moto <span class="soon">Soon</span></span>
             <span class="tab-bar" aria-hidden="true"></span>
           </button>
           <button type="button" role="tab" class="tab" aria-selected="false" data-index="4">
             <span class="tab-num">05</span>
-            <span class="tab-label">Hang Glider</span>
+            <span class="tab-label">Hang Glider <span class="soon">Soon</span></span>
             <span class="tab-bar" aria-hidden="true"></span>
           </button>
         </div>
@@ -176,7 +178,7 @@
 
   <footer>
     <span class="footer-brand">Sand Box Moto · Built for Meta Quest</span>
-    <span><a href="privacy.html">Privacy Policy</a> · © 2026</span>
+    <span class="footer-links"><a href="changelog.html">Changelog</a><a href="privacy.html">Privacy Policy</a><span>© 2026</span></span>
   </footer>
 </body>
 </html>
