@@ -25,7 +25,7 @@
       <img src="logo.webp" width="1017" height="359" alt="Sand Box Moto">
     </a>
     <nav class="topnav" aria-label="Primary">
-      <a class="nav-link" href="#world">The World</a>
+      <a class="nav-link" href="#world">Pick a ride</a>
       <a class="nav-pill" href="changelog.html">Updates</a>
     </nav>
   </header>
@@ -68,7 +68,7 @@
 
         <div class="hero-actions">
           <a class="btn-primary" href="changelog.html"><!--latest-release-->What&rsquo;s new<!--/latest-release--> →</a>
-          <a class="btn-ghost" href="#world">Explore the World ↓</a>
+          <a class="btn-ghost" href="#world">Pick a ride ↓</a>
         </div>
       </div>
 
@@ -85,6 +85,34 @@
         </div>
         <figcaption id="reel-caption">Watch the ride · 30 seconds</figcaption>
       </figure>
+    </section>
+
+    <section id="world" aria-labelledby="world-heading">
+      <div class="ride-heading">
+        <h2 id="world-heading">Pick a ride</h2>
+        <p>10 seconds each · Plays with sound</p>
+      </div>
+      <div class="ride-choices">
+        <a class="ride-choice" href="ride-train.mp4" aria-label="Play Race the train with sound">
+          <img loading="lazy" src="ride-train.webp" width="960" height="540" alt="">
+          <span>Race the train</span>
+        </a>
+        <a class="ride-choice" href="ride-waves.mp4" aria-label="Play Jump the waves with sound">
+          <img loading="lazy" src="ride-waves.webp" width="960" height="540" alt="">
+          <span>Jump the waves</span>
+        </a>
+        <a class="ride-choice" href="ride-dunes.mp4" aria-label="Play Chase the rider with sound">
+          <img loading="lazy" src="ride-dunes.webp" width="960" height="540" alt="">
+          <span>Chase the rider</span>
+        </a>
+      </div>
+      <dialog id="ride-viewer" aria-labelledby="ride-title">
+        <div class="ride-heading">
+          <h3 id="ride-title"></h3>
+          <button type="button" aria-label="Close ride" autofocus>Close ×</button>
+        </div>
+        <video controls playsinline preload="none" width="1280" height="720" aria-labelledby="ride-title"></video>
+      </dialog>
     </section>
 
     <figure id="showcase" class="gallery" tabindex="-1" aria-label="Sand Box Moto world and vehicle showcase">
@@ -158,35 +186,6 @@
           </button>
         </div>
     </figure>
-
-    <section id="world" class="world-band" aria-labelledby="world-heading">
-      <div class="band-header">
-        <p class="platform">The World</p>
-        <h2 id="world-heading">Where will you ride first?</h2>
-      </div>
-      <div class="world-grid">
-        <article class="world-card">
-          <span class="card-index">01 · Dunes &amp; Ridges</span>
-          <h3>Open Desert</h3>
-          <p>Follow another rider over the dunes or turn off and leave your own tracks in the sand.</p>
-        </article>
-        <article class="world-card">
-          <span class="card-index">02 · Hidden Pools</span>
-          <h3>Desert Oases</h3>
-          <p>Ride over an ordinary-looking dune and find a pool of blue water ringed with white salt and dark rock.</p>
-        </article>
-        <article class="world-card">
-          <span class="card-index">03 · Inland Landmarks</span>
-          <h3>Canyons, Rivers &amp; Rail</h3>
-          <p>Ride high along red-rock canyons, splash through river crossings, and race the train.</p>
-        </article>
-        <article class="world-card">
-          <span class="card-index">04 · Western Beach</span>
-          <h3>Where Sand Meets Surf</h3>
-          <p>Ride down to the beach, past the sailboats and into the waves.</p>
-        </article>
-      </div>
-    </section>
 
   </main>
 

@@ -615,68 +615,123 @@ h1 .accent-line {
   to { transform: scaleX(1); }
 }
 
-/* Mid-Page World Scope Band */
-.world-band {
-  padding: clamp(32px, 4.5vw, 64px) 0 clamp(40px, 5.5vw, 76px);
+/* Short rides */
+#world {
+  padding: clamp(28px, 3.3vw, 48px) 0 clamp(42px, 5vw, 80px);
   border-top: 1px solid var(--rule-soft);
 }
 
-.band-header {
+.ride-heading {
   display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  margin-bottom: clamp(22px, 3vw, 38px);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.3rem;
 }
 
-.band-header h2 {
-  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
-  letter-spacing: 0.015em;
+.ride-heading h2 {
+  margin: 0;
+  font-size: clamp(2.2rem, 3.8vw, 3.35rem);
 }
 
-.world-grid {
+.ride-heading p {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  margin: 0;
+}
+
+.ride-choices {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.8vw, 24px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 24px);
 }
 
-.world-card {
-  padding: clamp(18px, 2.2vw, 28px);
-  border-radius: 12px;
-  background: var(--bg-surface);
-  border: 1px solid var(--rule-soft);
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.world-card:hover {
-  border-color: rgba(255, 174, 82, 0.55);
-  transform: translateY(-2px);
-}
-
-.card-index {
+.ride-choice {
+  position: relative;
   display: block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent-amber);
-  margin-bottom: 0.55rem;
-}
-
-.world-card h3 {
-  font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  margin: 0 0 0.5rem;
+  border-radius: 12px;
+  overflow: hidden;
   color: var(--text-cream);
 }
 
-.world-card p {
+.ride-choice img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ride-choice span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  padding: 5%;
+  font: 800 clamp(1.15rem, 2vw, 2rem)/1 var(--font-display);
+  text-transform: uppercase;
+  background: linear-gradient(transparent 48%, rgba(20, 9, 4, 0.88));
+}
+
+.ride-choice span::before {
+  content: "";
+  background: var(--accent-amber);
+  width: 0.58em;
+  height: 0.68em;
+  margin-bottom: 0.14em;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.ride-choice:hover,
+.ride-choice:focus-visible {
+  outline: 3px solid var(--accent-amber);
+  outline-offset: 3px;
+}
+
+#ride-viewer {
+  width: min(94vw, 1200px, 145dvh);
+  border: 0;
+  border-radius: 14px;
+  background: var(--bg-deep);
+  color: var(--text-cream);
+  padding: 0;
+  margin: auto;
+}
+
+#ride-viewer::backdrop {
+  background: rgba(12, 5, 1, 0.86);
+}
+
+#ride-viewer .ride-heading {
   margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.55;
-  color: var(--text-muted);
+  padding: 0.4rem 1rem;
+}
+
+#ride-viewer h3 {
+  margin: 0;
+  font: 700 1.45rem var(--font-display);
+  text-transform: uppercase;
+}
+
+#ride-viewer button {
+  font: 700 0.9rem var(--font-sans);
+  color: var(--accent-amber);
+  background: transparent;
+  border: none;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+#ride-viewer video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .ride-choices { grid-template-columns: 1fr; }
+  .ride-heading p { width: 100%; }
+  .ride-choice span { font-size: 1.65rem; }
 }
 
 /* Quest Preview (#launch) Warm Sand Band */
@@ -776,9 +831,6 @@ footer {
     max-width: 54ch;
   }
 
-  .world-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 820px) {
@@ -837,9 +889,6 @@ footer {
     align-items: stretch;
   }
 
-  .world-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 
   .stage-meta {
     flex-direction: column;

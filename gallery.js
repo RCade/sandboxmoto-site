@@ -143,3 +143,30 @@ if (gallery) {
     schedule();
   }
 }
+
+// The links still open the clips directly in browsers without dialog support.
+const viewer = document.querySelector("#ride-viewer");
+if (viewer?.showModal) {
+  const clip = viewer.querySelector("video");
+  document.querySelectorAll(".ride-choice").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      reel?.pause();
+      viewer.querySelector("h3").textContent = link.textContent.trim();
+      clip.poster = link.querySelector("img").src;
+      clip.src = link.href;
+      viewer.showModal();
+      clip.play().catch(() => {}); // Native controls remain available.
+    });
+  });
+  viewer.querySelector("button").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("close", () => {
+    clip.pause();
+    clip.removeAttribute("src");
+    clip.load();
+  });
+}
