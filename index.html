@@ -20,12 +20,13 @@
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
 
-  <header class="topbar">
+  <header class="topbar home-header">
     <a class="mark" href="#ride" aria-label="Sand Box Moto home">
       <img src="logo.webp" width="1017" height="359" alt="Sand Box Moto">
     </a>
     <nav class="topnav" aria-label="Primary">
       <a class="nav-link" href="#world">Pick a ride</a>
+      <a class="nav-link" href="under-the-hood.html">Under the Hood</a>
       <a class="nav-pill" href="changelog.html">Updates</a>
     </nav>
   </header>
@@ -187,11 +188,23 @@
         </div>
     </figure>
 
+    <div class="after-ride">
+      <section aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Under the Hood</h2>
+        <p>How far can you ride in 11 milliseconds? And how do we fit 64 square miles of desert in a headset?</p>
+        <a href="under-the-hood.html#field-notes">Read the developer blog <span aria-hidden="true">→</span></a>
+      </section>
+      <section id="ride-exchange" aria-labelledby="exchange-heading">
+        <h2 id="exchange-heading">Saved Ride Exchange</h2>
+        <p>Found a jump you want a friend to try? We’re exploring a way to swap saved rides and follow each other’s lines.</p>
+        <span class="exchange-status">In the works</span>
+      </section>
+    </div>
   </main>
 
   <footer>
     <span class="footer-brand">Sand Box Moto · Built for Meta Quest</span>
-    <span class="footer-links"><a href="changelog.html">Updates</a><a href="privacy.html">Privacy Policy</a><span>© 2026</span></span>
+    <span class="footer-links"><a href="changelog.html">Updates</a><a href="under-the-hood.html">Under the Hood</a><a href="privacy.html">Privacy Policy</a><span>© 2026</span></span>
   </footer>
 </body>
 </html>

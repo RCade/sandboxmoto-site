@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e0e07">
+  <meta name="description" content="See how we build the Sand Box Moto desert, tune the controls and keep the ride smooth on Meta Quest.">
+  <title>Under the Hood · Game Stats &amp; Field Notes · Sand Box Moto</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Under the Hood · Sand Box Moto">
+  <meta property="og:description" content="How we fit 64 square miles of desert into about 32 MB, plus notes from our test rides.">
+  <meta property="og:image" content="https://sandboxmoto.com/social-card.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="under-the-hood.css">
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="mark" href="./" aria-label="Sand Box Moto home">
+      <img src="logo.webp" width="1017" height="359" alt="Sand Box Moto">
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a class="nav-link" href="./">Home</a>
+      <a class="nav-link" href="changelog.html">Updates</a>
+      <a class="nav-pill" href="under-the-hood.html" aria-current="page">Under the Hood</a>
+    </nav>
+  </header>
+
+  <main class="uth-page">
+    <section class="uth-hero" aria-labelledby="uth-title">
+      <p class="platform">Game Stats &amp; Field Notes</p>
+      <h1 id="uth-title">Under the Hood</h1>
+      <p class="uth-lead">How does a whole desert fit on your headset? How do you pull a wheelie with two controllers? Here’s what we’ve learned building Sand Box Moto.</p>
+      <div class="uth-jump-bar">
+        <a class="uth-jump-pill" href="#telemetry">Game stats ↓</a>
+        <a class="uth-jump-pill" href="#field-notes">Field Notes (3) ↓</a>
+        <span class="uth-snapshot-stamp">Refreshed December 26, 2026 · commit <code>0e2a354f</code></span>
+      </div>
+    </section>
+
+    <section id="telemetry" class="uth-section" aria-labelledby="telemetry-heading">
+      <div class="uth-section-head">
+        <p class="platform">Behind the scenes</p>
+        <h2 id="telemetry-heading">By the numbers</h2>
+        <p class="uth-section-sub">These numbers describe the game and our work on it. We count changes saved in Git, called commits, and lines of code. We don’t track your rides.</p>
+      </div>
+
+      <div class="telemetry-grid">
+        <article class="stat-card">
+          <span class="stat-label">Changes saved in Git</span>
+          <span class="stat-value">2,954</span>
+          <p class="stat-detail">An average of 55.7 commits a day over 53 days, starting November 4, 2026.</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Busiest 48 hours</span>
+          <span class="stat-value">765</span>
+          <p class="stat-detail">Dec 23–25 · An average of 15.9 commits an hour.</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Quest download</span>
+          <span class="stat-value">~32 MB</span>
+          <p class="stat-detail">Once you install the game, you can ride without an internet connection.</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Land to explore</span>
+          <span class="stat-value">64 sq mi</span>
+          <p class="stat-detail">The dunes, canyons and coast cover 166 km² of a 256 km² world.</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Time to draw one frame</span>
+          <span class="stat-value">11.1 ms</span>
+          <p class="stat-detail">That’s our target for 90 frames a second on Quest 2. Quest 3 also offers 120 Hz and more detailed shadows.</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Lines of C# code</span>
+          <span class="stat-value">234.1k</span>
+          <p class="stat-detail">Across 705 files. Our 247 graphics files add another 13.1k lines of HLSL.</p>
+        </article>
+      </div>
+
+      <div class="uth-panel">
+        <div class="uth-panel-head">
+          <h3>Commits per day</h3>
+          <span class="uth-panel-note">November 4, 2026 → December 26, 2026 · Each bar represents one day</span>
+        </div>
+        <div class="chart-wrap">
+          <svg class="velocity-svg" viewBox="0 0 920 230" role="img" aria-label="Daily commits from 2026-11-04 to 2026-12-26">
+            <defs>
+              <linearGradient id="barGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffae52"/>
+                <stop offset="100%" stop-color="#9e4d23"/>
+              </linearGradient>
+              <linearGradient id="barPeak" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff0c8"/>
+                <stop offset="45%" stop-color="#ffae52"/>
+                <stop offset="100%" stop-color="#cc6224"/>
+              </linearGradient>
+            </defs>
+            <line x1="44" y1="192.0" x2="904" y2="192.0" stroke="rgba(226,195,162,0.18)" stroke-dasharray=""/>
+            <text x="36" y="196.0" text-anchor="end" fill="#e2c3a2" font-size="11" font-family="Plus Jakarta Sans, sans-serif">0</text>
+            <line x1="44" y1="108.0" x2="904" y2="108.0" stroke="rgba(226,195,162,0.18)" stroke-dasharray="3 4"/>
+            <text x="36" y="112.0" text-anchor="end" fill="#e2c3a2" font-size="11" font-family="Plus Jakarta Sans, sans-serif">225</text>
+            <line x1="44" y1="24.0" x2="904" y2="24.0" stroke="rgba(226,195,162,0.18)" stroke-dasharray="3 4"/>
+            <text x="36" y="28.0" text-anchor="end" fill="#e2c3a2" font-size="11" font-family="Plus Jakarta Sans, sans-serif">450</text>
+            <rect x="46.3" y="191.3" width="11.7" height="0.7" rx="2" fill="url(#barGlow)"><title>Nov 4, 2026: 2 commits</title></rect>
+            <rect x="62.5" y="191.6" width="11.7" height="0.4" rx="2" fill="url(#barGlow)"><title>Nov 5, 2026: 1 commit</title></rect>
+            <rect x="78.7" y="189.8" width="11.7" height="2.2" rx="2" fill="url(#barGlow)"><title>Nov 6, 2026: 6 commits</title></rect>
+            <rect x="95.0" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Nov 7, 2026: 0 commits</title></rect>
+            <rect x="111.2" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Nov 8, 2026: 0 commits</title></rect>
+            <rect x="127.4" y="190.9" width="11.7" height="1.1" rx="2" fill="url(#barGlow)"><title>Nov 9, 2026: 3 commits</title></rect>
+            <rect x="143.6" y="184.9" width="11.7" height="7.1" rx="2" fill="url(#barGlow)"><title>Nov 10, 2026: 19 commits</title></rect>
+            <rect x="159.9" y="190.5" width="11.7" height="1.5" rx="2" fill="url(#barGlow)"><title>Nov 11, 2026: 4 commits</title></rect>
+            <rect x="176.1" y="191.6" width="11.7" height="0.4" rx="2" fill="url(#barGlow)"><title>Nov 12, 2026: 1 commit</title></rect>
+            <rect x="192.3" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Nov 13, 2026: 0 commits</title></rect>
+            <rect x="208.5" y="191.6" width="11.7" height="0.4" rx="2" fill="url(#barGlow)"><title>Nov 14, 2026: 1 commit</title></rect>
+            <rect x="224.8" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Nov 15, 2026: 0 commits</title></rect>
+            <rect x="241.0" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Nov 16, 2026: 0 commits</title></rect>
+            <rect x="257.2" y="191.6" width="11.7" height="0.4" rx="2" fill="url(#barGlow)"><title>Nov 17, 2026: 1 commit</title></rect>
+            <rect x="273.4" y="191.3" width="11.7" height="0.7" rx="2" fill="url(#barGlow)"><title>Nov 18, 2026: 2 commits</title></rect>
+            <rect x="289.7" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Nov 19, 2026: 0 commits</title></rect>
+            <rect x="305.9" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Nov 20, 2026: 0 commits</title></rect>
+            <rect x="322.1" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Nov 21, 2026: 0 commits</title></rect>
+            <rect x="338.3" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Nov 22, 2026: 0 commits</title></rect>
+            <rect x="354.6" y="191.3" width="11.7" height="0.7" rx="2" fill="url(#barGlow)"><title>Nov 23, 2026: 2 commits</title></rect>
+            <rect x="370.8" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Nov 24, 2026: 0 commits</title></rect>
+            <rect x="387.0" y="191.6" width="11.7" height="0.4" rx="2" fill="url(#barGlow)"><title>Nov 25, 2026: 1 commit</title></rect>
+            <rect x="403.3" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Nov 26, 2026: 0 commits</title></rect>
+            <rect x="419.5" y="191.6" width="11.7" height="0.4" rx="2" fill="url(#barGlow)"><title>Nov 27, 2026: 1 commit</title></rect>
+            <rect x="435.7" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Nov 28, 2026: 0 commits</title></rect>
+            <rect x="451.9" y="190.1" width="11.7" height="1.9" rx="2" fill="url(#barGlow)"><title>Nov 29, 2026: 5 commits</title></rect>
+            <rect x="468.2" y="173.3" width="11.7" height="18.7" rx="2" fill="url(#barGlow)"><title>Nov 30, 2026: 50 commits</title></rect>
+            <rect x="484.4" y="183.4" width="11.7" height="8.6" rx="2" fill="url(#barGlow)"><title>Dec 1, 2026: 23 commits</title></rect>
+            <rect x="500.6" y="190.9" width="11.7" height="1.1" rx="2" fill="url(#barGlow)"><title>Dec 2, 2026: 3 commits</title></rect>
+            <rect x="516.8" y="190.0" width="11.7" height="2.0" rx="2" fill="rgba(226,195,162,0.14)"><title>Dec 3, 2026: 0 commits</title></rect>
+            <rect x="533.1" y="183.8" width="11.7" height="8.2" rx="2" fill="url(#barGlow)"><title>Dec 4, 2026: 22 commits</title></rect>
+            <rect x="549.3" y="186.8" width="11.7" height="5.2" rx="2" fill="url(#barGlow)"><title>Dec 5, 2026: 14 commits</title></rect>
+            <rect x="565.5" y="141.6" width="11.7" height="50.4" rx="2" fill="url(#barGlow)"><title>Dec 6, 2026: 135 commits</title></rect>
+            <rect x="581.7" y="174.1" width="11.7" height="17.9" rx="2" fill="url(#barGlow)"><title>Dec 7, 2026: 48 commits</title></rect>
+            <rect x="598.0" y="155.0" width="11.7" height="37.0" rx="2" fill="url(#barGlow)"><title>Dec 8, 2026: 99 commits</title></rect>
+            <rect x="614.2" y="106.5" width="11.7" height="85.5" rx="2" fill="url(#barPeak)"><title>Dec 9, 2026: 229 commits</title></rect>
+            <rect x="630.4" y="146.1" width="11.7" height="45.9" rx="2" fill="url(#barGlow)"><title>Dec 10, 2026: 123 commits</title></rect>
+            <rect x="646.6" y="165.9" width="11.7" height="26.1" rx="2" fill="url(#barGlow)"><title>Dec 11, 2026: 70 commits</title></rect>
+            <rect x="662.9" y="158.4" width="11.7" height="33.6" rx="2" fill="url(#barGlow)"><title>Dec 12, 2026: 90 commits</title></rect>
+            <rect x="679.1" y="90.5" width="11.7" height="101.5" rx="2" fill="url(#barPeak)"><title>Dec 13, 2026: 272 commits</title></rect>
+            <rect x="695.3" y="152.1" width="11.7" height="39.9" rx="2" fill="url(#barGlow)"><title>Dec 14, 2026: 107 commits</title></rect>
+            <rect x="711.6" y="153.5" width="11.7" height="38.5" rx="2" fill="url(#barGlow)"><title>Dec 15, 2026: 103 commits</title></rect>
+            <rect x="727.8" y="183.0" width="11.7" height="9.0" rx="2" fill="url(#barGlow)"><title>Dec 16, 2026: 24 commits</title></rect>
+            <rect x="744.0" y="146.1" width="11.7" height="45.9" rx="2" fill="url(#barGlow)"><title>Dec 17, 2026: 123 commits</title></rect>
+            <rect x="760.2" y="177.1" width="11.7" height="14.9" rx="2" fill="url(#barGlow)"><title>Dec 18, 2026: 40 commits</title></rect>
+            <rect x="776.5" y="165.1" width="11.7" height="26.9" rx="2" fill="url(#barGlow)"><title>Dec 19, 2026: 72 commits</title></rect>
+            <rect x="792.7" y="167.4" width="11.7" height="24.6" rx="2" fill="url(#barGlow)"><title>Dec 20, 2026: 66 commits</title></rect>
+            <rect x="808.9" y="171.8" width="11.7" height="20.2" rx="2" fill="url(#barGlow)"><title>Dec 21, 2026: 54 commits</title></rect>
+            <rect x="825.1" y="130.4" width="11.7" height="61.6" rx="2" fill="url(#barPeak)"><title>Dec 22, 2026: 165 commits</title></rect>
+            <rect x="841.4" y="115.1" width="11.7" height="76.9" rx="2" fill="url(#barPeak)"><title>Dec 23, 2026: 206 commits</title></rect>
+            <rect x="857.6" y="74.0" width="11.7" height="118.0" rx="2" fill="url(#barPeak)"><title>Dec 24, 2026: 316 commits</title></rect>
+            <rect x="873.8" y="29.2" width="11.7" height="162.8" rx="2" fill="url(#barPeak)"><title>Dec 25, 2026: 436 commits</title></rect>
+            <rect x="890.0" y="186.4" width="11.7" height="5.6" rx="2" fill="url(#barGlow)"><title>Dec 26, 2026: 15 commits</title></rect>
+            <text x="52.1" y="218" text-anchor="start" fill="#e2c3a2" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Nov 4</text>
+            <text x="263.1" y="218" text-anchor="middle" fill="#e2c3a2" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Nov 17</text>
+            <text x="474.0" y="218" text-anchor="middle" fill="#e2c3a2" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Nov 30</text>
+            <text x="684.9" y="218" text-anchor="middle" fill="#e2c3a2" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Dec 13</text>
+            <text x="895.9" y="218" text-anchor="end" fill="#e2c3a2" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Dec 26</text>
+          </svg>
+        </div>
+        <div class="records-grid" aria-label="Most commits in each time period">
+          <div class="record-item">
+            <span class="record-window">Peak 24 Hours</span>
+            <span class="record-count">486</span>
+            <span class="record-meta">Dec 24–25 · 20.2/hr</span>
+          </div>
+          <div class="record-item">
+            <span class="record-window">Peak 48 Hours</span>
+            <span class="record-count">765</span>
+            <span class="record-meta">Dec 23–25 · 15.9/hr</span>
+          </div>
+          <div class="record-item">
+            <span class="record-window">Peak 72 Hours</span>
+            <span class="record-count">965</span>
+            <span class="record-meta">Dec 23–26 · 13.4/hr</span>
+          </div>
+          <div class="record-item">
+            <span class="record-window">Peak 7 Days</span>
+            <span class="record-count">1,330</span>
+            <span class="record-meta">Dec 19–26 · 7.9/hr</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="uth-split">
+        <div class="uth-panel">
+          <div class="uth-panel-head">
+            <h3>What takes up space?</h3>
+            <span class="uth-panel-note">Estimated share of the download</span>
+          </div>
+          <div class="apk-bar" role="img" aria-label="Estimated download size by category. The list below gives the percentages.">
+            <span class="apk-seg apk-seg-runtime" style="width: 38%"></span>
+            <span class="apk-seg apk-seg-audio" style="width: 28%"></span>
+            <span class="apk-seg apk-seg-shaders" style="width: 19%"></span>
+            <span class="apk-seg apk-seg-code" style="width: 15%"></span>
+          </div>
+          <ul class="apk-legend">
+            <li><span class="apk-dot apk-seg-runtime"></span><span>Software that runs the game on Quest</span><span class="apk-pct">~38%</span></li>
+            <li><span class="apk-dot apk-seg-audio"></span><span>Engine sounds, wind, water and other recordings</span><span class="apk-pct">~28%</span></li>
+            <li><span class="apk-dot apk-seg-shaders"></span><span>Graphics, landscape and menus</span><span class="apk-pct">~19%</span></li>
+            <li><span class="apk-dot apk-seg-code"></span><span>Code for the bikes, riders and world</span><span class="apk-pct">~15%</span></li>
+          </ul>
+        </div>
+
+        <div class="uth-panel">
+          <div class="uth-panel-head">
+            <h3>How it runs</h3>
+            <span class="uth-panel-note">No Lobby Games</span>
+          </div>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>Game engine</dt><dd>C# / .NET + StereoKit 0.4 + OpenXR (Vulkan)</dd></div>
+            <div class="spec-row"><dt>World Seed</dt><dd>1998 (LayerProcGen)</dd></div>
+            <div class="spec-row"><dt>Headsets</dt><dd>Meta Quest 2, Quest 3, Quest 3S &amp; Quest Pro</dd></div>
+            <div class="spec-row"><dt>Internet access</dt><dd>None needed</dd></div>
+            <div class="spec-row"><dt>Automated checks</dt><dd>319 test files</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="field-notes" class="uth-section" aria-labelledby="field-notes-heading">
+      <div class="uth-section-head">
+        <p class="platform">Developer Blog</p>
+        <h2 id="field-notes-heading">Field Notes</h2>
+        <p class="uth-section-sub">Come along on a test ride. We’ll show you how the controls work and what goes into the landscape you ride through.</p>
+      </div>
+
+      <div class="field-notes-list">
+        <article class="field-note" id="riding-with-virtual-handlebars" aria-labelledby="riding-with-virtual-handlebars-title">
+          <header class="field-note-head">
+            <p class="field-note-meta"><span class="note-tag">Controls</span><span>Entry #03</span><span>December 26, 2026</span></p>
+            <h3 class="note-title" id="riding-with-virtual-handlebars-title"><a href="#riding-with-virtual-handlebars">Riding with Virtual Handlebars</a></h3>
+          </header>
+          <p>Try something for me. Hold your hands out like you’re riding a dirt bike. Now give it a little gas.</p>
+          <p>Did you look down at your right hand?</p>
+          <p>I hardly ever see the handlebars when I’m riding unless I look down. But I know right where they ought to be. So when you squeeze both grips on the Quest controllers, that’s where we put the bars. Right where your hands are.</p>
+          <p>Now pull up and back like you’re going to do a wheelie.</p>
+          <figure class="note-video">
+            <video muted loop playsinline controls preload="none" width="1280" height="720" poster="handlebars-demo-poster.webp" aria-label="A seated rider grips both controllers, rolls the right wrist, turns and leans, then pulls both hands up and back. The animated bike lifts its front wheel. The animation is silent." aria-describedby="riding-with-virtual-handlebars-video-caption">
+              <source src="handlebars-demo.mp4" type="video/mp4">
+              <a href="handlebars-demo.mp4">Download the video</a>
+            </video>
+            <figcaption id="riding-with-virtual-handlebars-video-caption">We drew this 14-second animation to show how your hands move as you ride.</figcaption>
+          </figure>
+          <h4>What did your left hand do?</h4>
+          <p>I asked you to give it some gas, and now I’m interested in your other hand.</p>
+          <p>Try pulling up on the bars again. Watch what happens to your wrists. Depending on how you pull, you might roll both of them back a little. Now how do we know how much gas you meant to give it?</p>
+          <p>With <strong>Virtual Handlebars</strong>, we look at how far you roll your right wrist back compared with your left. If both wrists roll back together the same amount, you haven’t opened the throttle at all.</p>
+          <p>We give you <strong>8 degrees</strong> of wiggle room before the throttle starts to open. At <strong>35 degrees</strong> you’re wide open. On the face of a clock, that’s just a little farther than the minute hand travels in five minutes.</p>
+          <h4>Let’s get that front wheel off the ground</h4>
+          <p>Find a comfortable reach, squeeze both grips and roll your right wrist back to pick up speed. Roll it forward again to close the throttle. Turn the bars and lean into a turn. If the bars feel crooked, let go with both hands, point straight ahead and squeeze again.</p>
+          <p>Once you’re headed straight, give the bars a little tug up and back. See how far the front wheel comes up. Pull harder to lift it higher, hold your hands back to keep it up, then push down and forward to set it back on the sand.</p>
+          <p>Now try it again and see how gently you can put it down.</p>
+          <h4>Choose how you steer</h4>
+          <p>Everyone rides a little differently. That’s why we give you a choice.</p>
+          <p>Press the menu button and open <strong>Settings</strong>, then <strong>Controls</strong>. You can switch between four styles at any time.</p>
+          <ul>
+            <li><strong>Standard</strong> uses the thumbsticks to steer and shift your weight. This is the default.</li>
+            <li><strong>Tilt &amp; Lean</strong> lets you lean to steer and tilt to lift the front wheel.</li>
+            <li><strong>One-Handed</strong> puts all the controls on either the left or right controller.</li>
+            <li><strong>Virtual Handlebars</strong> lets you steer with both hands on the bars.</li>
+          </ul>
+          <p>The gold line at the top shows which style you’re using. Open <strong>Fine-tune</strong> to adjust it.</p>
+          <p>We’re getting all four styles ready for the next update. If you’re trying them out with us, I’m curious. Which one do you reach for when you’ve got a whole evening to ride?</p>
+        </article>
+
+        <article class="field-note" id="fifty-days-to-a-90hz-desert" aria-labelledby="fifty-days-to-a-90hz-desert-title">
+          <header class="field-note-head">
+            <p class="field-note-meta"><span class="note-tag">Development</span><span>Entry #02</span><span>December 25, 2026</span></p>
+            <h3 class="note-title" id="fifty-days-to-a-90hz-desert-title"><a href="#fifty-days-to-a-90hz-desert">How far can you ride in 11 milliseconds?</a></h3>
+          </header>
+          <p>I’m going through some of the rides I saved for the website. In this one I’m running alongside a freight train, and something about the video doesn’t look quite right.</p>
+          <p>So I back it up. Where are the shadows under the tracks?</p>
+          <p>Here’s the thing. When I’m playing Sand Box Moto, I hardly even see the handlebars unless I look down. Now I’ve got a whole freight train going by and I’m looking at the railroad ties.</p>
+          <p>We’d made that video on the PC. So we took the same ride, rendered it on the Quest 3 with the sun casting shadows across the whole scene, and put the two videos side by side.</p>
+          <p>There they were. Little shadows under the ends of the ties. Back it up a few more seconds and you can see the whole pattern of the trestle braces laid out across the sand.</p>
+          <p>Well, I want to keep those. What’s that going to cost us?</p>
+          <h4>How much time does the headset have?</h4>
+          <p>On Quest 2 we’re shooting for <strong>90 frames a second</strong>. That gives us about <strong>11.1 milliseconds</strong> between pictures.</p>
+          <p>I don’t know about you, but I have a hard time picturing 11 milliseconds. So let’s put it in terms of the bike.</p>
+          <p>Say you’re doing <strong>60 miles an hour</strong>. That’s a mile a minute, or 88 feet a second. Divide those 88 feet by 90 pictures.</p>
+          <p><strong>You’ve gone almost a foot.</strong></p>
+          <p>Now think about coming up over a dune. All you can see is sand and sky. A foot farther along, you can just see the tip of a flag. A few feet after that, there’s the rider you’ve been chasing, already headed down the other side.</p>
+          <p>Turn your head to see where the train went and the bike keeps right on going. We’ve got to work out what the suspension is doing, bring in the terrain ahead and draw the view from wherever you happen to be looking.</p>
+          <p>About a foot down the trail, we get to do it all over again.</p>
+          <h4>What’s in those bars at the top of the page?</h4>
+          <p>So how do we find out if we’ve got time for those shadows? We can ride past the trestle with them turned on, then turn them off and see how long each frame took on both passes.</p>
+          <p>Now, if you want me to ride exactly the same line at exactly the same speed and look at the same railroad tie twice, good luck.</p>
+          <p>That’s where the saved rides come in. We can play the very same ride back as many times as we like and change one thing at a time.</p>
+          <p>We keep a history of changes to the game in Git. Each entry is called a <strong>commit</strong>. The chart above counts them by day. A fix for one shadow counts just as much as a whole new stretch of trail. Here are a few of the days I remember from our first 50 days on Quest.</p>
+          <ul>
+            <li><strong>November 4, 2026.</strong> We had a desert and a dirt bike with working suspension. I wanted to put the headset on and be sitting on the bike, ready to go. Five days later we saw it run at 90 frames a second on Quest 2 for the first time.</li>
+            <li><strong>November 30.</strong> We decided to concentrate on Quest. That gave us more time to work on things like how far away you can see a shadow as you crest a dune.</li>
+            <li><strong>December 12–14.</strong> We saved <strong>463 commits in 48 hours</strong>. We were finishing the first ride guide and trying to figure out why you could ride smoothly across miles of open sand and get a little stutter just as you came into a canyon or up to an oasis.</li>
+            <li><strong>December 16.</strong> We invited our first group of riders to take the dirt bike and dune buggy out for a spin in Alpha 0.1.0.</li>
+            <li><strong>December 22–24.</strong> Another <strong>367 commits in 48 hours</strong>. We were building trails through the mesas out east, working on steering with one hand or two, getting the Water Bike and Hang Glider ready to try, and working on those long shadows on Quest 3.</li>
+          </ul>
+          <p>Of course, there’s another reason I like being able to play a ride back.</p>
+          <p>I can stop and look at the shadows under the train without giving it a head start.</p>
+        </article>
+
+        <article class="field-note" id="going-with-what-we-remembered" aria-labelledby="going-with-what-we-remembered-title">
+          <header class="field-note-head">
+            <p class="field-note-meta"><span class="note-tag">World design</span><span>Entry #01</span><span>December 16, 2026</span></p>
+            <h3 class="note-title" id="going-with-what-we-remembered-title"><a href="#going-with-what-we-remembered">How 64 square miles of desert fit in about 32 MB</a></h3>
+          </header>
+          <blockquote>"I loved those old Microsoft motocross games. When I started working on Sand Box Moto, I thought about getting one running again. But I have such fond memories of playing them, and I wanted to keep those. So I went with what I remembered." — <strong>R.Cade</strong></blockquote>
+          <p>Say I’m following the railroad tracks out toward the coast. Off to my right there’s a dune, and I can just barely see the top of another one behind it.</p>
+          <p>Well, now I want to know what’s on the other side of that second dune.</p>
+          <p>That’s the part of those old games I wanted to get back. I was going somewhere a minute ago. Now I’m going over there.</p>
+          <h4>How much room does a square mile take up?</h4>
+          <p>We’ve got <strong>64 square miles (166 km²)</strong> of desert to ride in. The whole game takes about <strong>32 MB</strong> to download on Quest.</p>
+          <p>Do the math and that gives us half a megabyte per square mile.</p>
+          <p>And I haven’t put the bike in there yet.</p>
+          <p>So how do we get all those dunes, river crossings, salt pools and red-rock canyons into the headset?</p>
+          <h4>Let’s build the same dune twice</h4>
+          <p>Suppose I find a dune with a nice little lip on it. I come off the top, land a little short of where I thought I would and decide I’d like another run at it tomorrow.</p>
+          <p>How does the headset know where to put that lip when I come back?</p>
+          <p>We give it a number, <strong>1998</strong>, and a set of rules for shaping the land. We call that number the <strong>seed</strong>. Pick a spot in the desert and use those rules and that seed to work out how high the ground is. Do it again tomorrow at the same spot and you get the same answer.</p>
+          <p>That lets us build the ground around you as you ride. Even if you and I come at that dune from opposite directions, we’ll agree on where the top is.</p>
+          <p>How fast to hit it is another question.</p>
+          <h4>What about all those little ripples in the sand?</h4>
+          <p>Look down beside the bike. Imagine how much room we’d need if we had to save a picture of every ripple all the way out to the coast.</p>
+          <p>We use little programs called <strong>shaders</strong> to draw those ripples as you ride. We use them for the layers of rock in the canyon walls and the sunlight playing on the water, too.</p>
+          <p>For those of you who like to know what we used, we write the game in <strong>C#</strong> and compile it for Quest before you download it. <strong>StereoKit</strong> and <strong>OpenXR</strong> connect us to the headset and controllers. We write the shaders in <strong>HLSL</strong> and draw the scene using <strong>Vulkan</strong>.</p>
+          <p>Once you’ve downloaded the game, the headset has everything it needs to build the desert. You can ride offline. We don’t run ads, sell anything in the game or get reports about your rides. The numbers on this page come from our work on the game.</p>
+          <p>I can tell you exactly where that second dune is going to be tomorrow.</p>
+          <p>I couldn’t tell you when I’m going to get to the coast.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="footer-brand">Sand Box Moto · Built for Meta Quest</span>
+    <span class="footer-links"><a href="./">Home</a><a href="changelog.html">Updates</a><a href="under-the-hood.html">Under the Hood</a><a href="privacy.html">Privacy Policy</a><span>© 2026</span></span>
+  </footer>
+  <script>
+    (function () {
+      var clips = document.querySelectorAll('.note-video video');
+      if (!clips.length || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var watch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+          else e.target.pause();
+        });
+      }, { rootMargin: '200px 0px', threshold: 0.25 });
+      clips.forEach(function (v) { watch.observe(v); });
+    })();
+  </script>
+</body>
+</html>

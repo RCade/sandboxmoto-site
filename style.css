@@ -803,6 +803,41 @@ h1 .accent-line {
 }
 
 /* Footer */
+.after-ride {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  margin: clamp(2rem, 4vw, 4rem) 0;
+}
+
+.after-ride section {
+  border-top: 1px solid var(--rule-terracotta);
+  padding-top: 1.5rem;
+}
+
+.after-ride h2 { margin: 0; font-size: clamp(2rem, 3.4vw, 3rem); }
+.after-ride p { max-width: 50ch; line-height: 1.65; color: var(--text-muted); }
+.after-ride a { color: var(--accent-amber); font-weight: 700; text-underline-offset: .25em; }
+.after-ride a:hover { color: var(--text-cream); }
+.exchange-status {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+@media (max-width: 720px) {
+  .after-ride { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .home-header .topnav { display: flex; }
+  .home-header .topnav > :is([href="#world"], .nav-pill) { display: none; }
+  .home-header .nav-link { font-size: .75rem; letter-spacing: .04em; text-align: right; }
+  .home-header .mark img { width: min(40vw, 9.5rem); }
+}
+
 footer {
   display: flex;
   justify-content: space-between;

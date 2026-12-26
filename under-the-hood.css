@@ -1,0 +1,473 @@
+/* Under the Hood — Build Telemetry & Field Notes (loaded after style.css) */
+
+.uth-page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 56px) 0 clamp(44px, 6vw, 80px);
+}
+
+.uth-hero {
+  max-width: 780px;
+}
+
+.uth-hero h1 {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: clamp(3rem, 6.2vw, 5.2rem);
+}
+
+.uth-lead {
+  margin: 1rem 0 0;
+  font-size: 1.12rem;
+  line-height: 1.58;
+  color: rgba(255, 248, 232, 0.92);
+}
+
+.uth-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.uth-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 174, 82, 0.42);
+  background: rgba(255, 174, 82, 0.1);
+  color: var(--text-cream);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.uth-jump-pill:hover {
+  background: rgba(255, 174, 82, 0.22);
+  border-color: var(--accent-amber);
+  transform: translateY(-1px);
+}
+
+.uth-snapshot-stamp {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Section headers */
+.uth-section {
+  margin-top: clamp(34px, 5vw, 58px);
+  padding-top: clamp(26px, 3.5vw, 40px);
+  border-top: 1px solid var(--rule-soft);
+  scroll-margin-top: 1.5rem;
+}
+
+.uth-section-head h2 {
+  margin-top: 0.28rem;
+  font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+}
+
+.uth-section-sub {
+  margin: 0.65rem 0 0;
+  max-width: 66ch;
+  font-size: 1rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+}
+
+/* 6-card telemetry gauge grid */
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 14px;
+  border: 1px solid var(--rule-soft);
+  background: var(--bg-surface);
+}
+
+.stat-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.8vw, 3rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  color: var(--text-cream);
+}
+
+.stat-detail {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+/* Velocity chart card */
+.uth-panel {
+  margin-top: 1.35rem;
+  padding: clamp(18px, 2.8vw, 28px);
+  border-radius: 14px;
+  border: 1px solid var(--rule-soft);
+  background: var(--bg-surface);
+}
+
+.uth-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.uth-panel-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-cream);
+}
+
+.uth-panel-note {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.chart-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.velocity-svg {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+}
+
+/* Rolling window records strip */
+.records-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.record-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.record-window {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.record-count {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-amber);
+}
+
+.record-meta {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: rgba(255, 248, 232, 0.84);
+}
+
+/* Two-column APK budget + Engine spec sheet */
+.uth-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  margin-top: 1.25rem;
+}
+
+.uth-split .uth-panel {
+  margin-top: 0;
+}
+
+.apk-bar {
+  display: flex;
+  height: 18px;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 248, 232, 0.08);
+  border: 1px solid var(--rule-soft);
+  margin: 0.85rem 0 1.15rem;
+}
+
+.apk-seg {
+  height: 100%;
+}
+
+.apk-seg-runtime { background: #ffae52; }
+.apk-seg-audio   { background: #e07b39; }
+.apk-seg-shaders { background: #b85d2b; }
+.apk-seg-code    { background: #f5dab0; }
+
+.apk-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.62rem;
+}
+
+.apk-legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(255, 248, 232, 0.9);
+}
+
+.apk-dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translateY(-1px);
+}
+
+.apk-pct {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--accent-amber);
+  white-space: nowrap;
+}
+
+.spec-list {
+  margin: 0.4rem 0 0;
+  display: grid;
+  gap: 0.72rem;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(135, 87, 55, 0.35);
+}
+
+.spec-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.spec-row dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.spec-row dd {
+  margin: 0;
+  text-align: right;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-cream);
+}
+
+/* Field Notes (Developer Blog) */
+.field-notes-list {
+  display: grid;
+  gap: clamp(22px, 3vw, 34px);
+  margin-top: 1.75rem;
+}
+
+.field-note {
+  padding: clamp(22px, 3.2vw, 38px);
+  border-radius: 16px;
+  border: 1px solid var(--rule-soft);
+  background: var(--bg-surface);
+  scroll-margin-top: 1.5rem;
+}
+
+.field-note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.9rem;
+  margin: 0 0 0.55rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.note-tag {
+  padding: 0.16rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent-amber);
+  background: rgba(255, 174, 82, 0.14);
+  color: var(--accent-amber);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.field-note h3.note-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text-cream);
+}
+
+.field-note h3.note-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.field-note h3.note-title a:hover {
+  color: var(--accent-amber);
+}
+
+.field-note h4 {
+  margin: 1.5rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+}
+
+.field-note p {
+  margin: 0.95rem 0 0;
+  max-width: 72ch;
+  font-size: 1.02rem;
+  line-height: 1.66;
+  color: rgba(255, 248, 232, 0.92);
+}
+
+.field-note ul {
+  margin: 0.85rem 0 0;
+  padding-left: 1.25rem;
+  max-width: 72ch;
+}
+
+.field-note li {
+  margin: 0.45rem 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 232, 0.9);
+}
+
+.field-note blockquote {
+  margin: 1.25rem 0;
+  padding: 0.85rem 1.2rem;
+  max-width: 68ch;
+  border-left: 3px solid var(--accent-amber);
+  border-radius: 0 10px 10px 0;
+  background: rgba(255, 174, 82, 0.08);
+  font-size: 1.04rem;
+  line-height: 1.62;
+  color: var(--text-cream);
+}
+
+/* A clip inside a post. width/height on the video plus aspect-ratio keep its space, so the page does not jump. */
+.field-note .note-video {
+  margin: 1.4rem 0;
+  max-width: 68ch;
+}
+
+.field-note .note-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--rule-soft);
+  background: var(--bg-espresso);
+}
+
+.field-note .note-video figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.field-note code {
+  padding: 0.08em 0.36em;
+  border-radius: 4px;
+  background: rgba(255, 248, 232, 0.11);
+  color: var(--text-cream);
+  font-size: 0.9em;
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .telemetry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .records-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .uth-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .telemetry-grid,
+  .records-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uth-snapshot-stamp {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .spec-row {
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .spec-row dd {
+    text-align: left;
+  }
+}
