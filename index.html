@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1e0e07">
-  <meta name="description" content="Explore a vast desert-to-ocean VR sandbox at your own pace in Sand Box Moto for Meta Quest. Ride a dirt bike or dune buggy across open dunes, canyons and hidden oases. Sea Moto and Hang Glider are coming soon.">
+  <meta name="description" content="Watch Sand Box Moto gameplay on Meta Quest. Race a train on a dirt bike, explore dunes and canyons in a buggy, and ride the waves on a Water Bike.">
   <title>Sand Box Moto · Open-World VR Sandbox for Meta Quest</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sand Box Moto · Open-World VR Sandbox for Meta Quest">
@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="preview-world.webp" as="image" type="image/webp">
+  <link rel="preload" href="sand-box-moto-poster.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="style.css">
   <script src="gallery.js" defer></script>
 </head>
@@ -57,7 +57,7 @@
           <span class="chip-sep" aria-hidden="true">·</span>
           <button type="button" class="vehicle-chip" data-jump="3">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16c3.5 0 11-1 17-5l-2.5-2.5-5.5 1-3-3H6.5l1.5 4-5 2.5z"/><path d="M2 20c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"/></svg>
-            Sea Moto <span class="soon">Soon</span>
+            Water Bike
           </button>
           <span class="chip-sep" aria-hidden="true">·</span>
           <button type="button" class="vehicle-chip" data-jump="4">
@@ -72,13 +72,23 @@
         </div>
       </div>
 
-      <figure class="gallery" aria-label="Sand Box Moto world and vehicle showcase">
+      <figure class="hero-reel">
+        <video controls muted playsinline preload="none" width="1920" height="1080"
+               poster="sand-box-moto-poster.webp" aria-labelledby="reel-caption"
+               src="sand-box-moto-30.mp4">
+          <a href="sand-box-moto-30.mp4">Watch Sand Box Moto gameplay</a>
+        </video>
+        <figcaption id="reel-caption">Sand Box Moto gameplay · 30 seconds</figcaption>
+      </figure>
+    </section>
+
+    <figure id="showcase" class="gallery" tabindex="-1" aria-label="Sand Box Moto world and vehicle showcase">
         <div class="stage-frame">
           <img class="is-active" src="preview-world.webp" width="1600" height="900"
                data-tab="Open World"
                data-vehicle="From the Desert to the Sea"
                data-caption="Top a high ridge and see miles of dunes, dry riverbeds, and surf ahead of you."
-               alt="First-person view over red dirt-bike handlebars cresting a golden sand dune overlooking a dune buggy, turquoise ocean cove with a yellow Sea Moto, a hang glider casting its shadow, and distant hot air balloons">
+               alt="First-person view over red dirt-bike handlebars cresting a golden sand dune overlooking a dune buggy, turquoise ocean cove with a yellow Water Bike, a hang glider casting its shadow, and distant hot air balloons">
           <img hidden src="preview-dirt-bike.webp" width="1600" height="900"
                data-tab="Dirt Bike"
                data-vehicle="Dirt Bike · Ride Free, Find Hidden Pools"
@@ -90,10 +100,10 @@
                data-caption="Drive along red-rock canyon edges, high above winding desert trails."
                alt="An orange tubular roll-cage dune buggy kicking up golden sand along a red-rock canyon rim overlooking desert dunes and a distant turquoise coastline">
           <img hidden src="preview-sea-moto.webp" width="1600" height="900"
-               data-tab="Sea Moto"
-               data-vehicle="Sea Moto · Coming Soon"
-               data-caption="Concept art. Follow the dunes down to the beach and take to the waves in a future update."
-               alt="A yellow Sea Moto personal watercraft banking across a turquoise ocean wave alongside golden coastal dunes where a dirt bike and dune buggy ride the shore">
+               data-tab="Water Bike"
+               data-vehicle="Water Bike"
+               data-caption="Follow the dunes down to the beach and take to the waves."
+               alt="A yellow Water Bike banking across a turquoise ocean wave alongside golden coastal dunes where a dirt bike and dune buggy ride the shore">
           <img hidden src="preview-glider.webp" width="1600" height="900"
                data-tab="Hang Glider"
                data-vehicle="Hang Glider · Coming Soon"
@@ -133,7 +143,7 @@
           </button>
           <button type="button" role="tab" class="tab" aria-selected="false" data-index="3">
             <span class="tab-num">04</span>
-            <span class="tab-label">Sea Moto <span class="soon">Soon</span></span>
+            <span class="tab-label">Water Bike</span>
             <span class="tab-bar" aria-hidden="true"></span>
           </button>
           <button type="button" role="tab" class="tab" aria-selected="false" data-index="4">
@@ -142,8 +152,7 @@
             <span class="tab-bar" aria-hidden="true"></span>
           </button>
         </div>
-      </figure>
-    </section>
+    </figure>
 
     <section id="world" class="world-band" aria-labelledby="world-heading">
       <div class="band-header">

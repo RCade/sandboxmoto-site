@@ -1,3 +1,16 @@
+const reel = document.querySelector(".hero-reel video");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (reel) {
+  if (!reducedMotion.matches && !navigator.connection?.saveData) {
+    // The native play button stays available when the browser blocks autoplay.
+    reel.play().catch(() => {});
+  }
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) reel.pause();
+  }).observe(reel);
+}
+
 const gallery = document.querySelector(".gallery");
 
 if (gallery) {
@@ -14,9 +27,8 @@ if (gallery) {
 
   const DURATION = 6000;
   let current = 0;
-  // The showcase always starts playing; the Pause button stops it. Under reduced motion the
-  // slide change is instant (no crossfade) instead of the slideshow being switched off.
-  let playing = true;
+  let playing = !reducedMotion.matches;
+  let inView = false;
   let timer = null;
 
   function restartProgressAnimation(tab) {
@@ -56,7 +68,7 @@ if (gallery) {
 
   function schedule() {
     clearInterval(timer);
-    const activePlay = playing && !document.hidden;
+    const activePlay = playing && inView && !document.hidden;
     gallery.classList.toggle("is-playing", activePlay);
     if (playbackBtn) {
       playbackBtn.textContent = playing ? "Pause" : "Play";
@@ -97,6 +109,9 @@ if (gallery) {
       chip.addEventListener("click", () => {
         const idx = Number(chip.dataset.jump);
         jumpTo(idx, true);
+        reel?.pause();
+        gallery.focus({ preventScroll: true });
+        gallery.scrollIntoView({ block: "start" });
       });
     });
 
@@ -110,6 +125,10 @@ if (gallery) {
       }
     });
 
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    }).observe(gallery);
     document.addEventListener("visibilitychange", schedule);
     renderSlide(0);
     schedule();
