@@ -1,11 +1,20 @@
 const reel = document.querySelector(".hero-reel video");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-if (reel) {
-  if (!reducedMotion.matches && !navigator.connection?.saveData) {
-    // The native play button stays available when the browser blocks autoplay.
+const playReel = document.querySelector(".reel-play");
+if (reel && playReel) {
+  reel.controls = false;
+  playReel.hidden = false;
+  playReel.addEventListener("click", () => {
+    playReel.hidden = true;
+    reel.controls = true;
+    reel.focus({ preventScroll: true });
+    // Keep native controls available if playback is interrupted.
     reel.play().catch(() => {});
-  }
+  }, { once: true });
+}
+
+if (reel && "IntersectionObserver" in window) {
   new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) reel.pause();
   }).observe(reel);

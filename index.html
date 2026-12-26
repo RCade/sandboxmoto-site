@@ -73,11 +73,16 @@
       </div>
 
       <figure class="hero-reel">
-        <video controls muted playsinline preload="none" width="1920" height="1080"
-               poster="sand-box-moto-poster.webp" aria-labelledby="reel-caption"
-               src="sand-box-moto-30.mp4">
-          <a href="sand-box-moto-30.mp4">Watch Sand Box Moto gameplay</a>
-        </video>
+        <div class="reel-player">
+          <video controls playsinline preload="none" width="1920" height="1080"
+                 poster="sand-box-moto-poster.webp" aria-labelledby="reel-caption"
+                 src="sand-box-moto-30.mp4">
+            <a href="sand-box-moto-30.mp4">Watch Sand Box Moto gameplay</a>
+          </video>
+          <button class="reel-play" type="button" hidden aria-describedby="reel-caption">
+            <span><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1L13 8 1 15Z"/></svg>Play with sound</span>
+          </button>
+        </div>
         <figcaption id="reel-caption">Sand Box Moto gameplay · 30 seconds</figcaption>
       </figure>
     </section>

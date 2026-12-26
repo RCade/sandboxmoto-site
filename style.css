@@ -185,6 +185,39 @@ button:focus-visible {
   margin: 0;
 }
 
+.reel-player {
+  position: relative;
+}
+
+.reel-play:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 4%;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(transparent 62%, rgb(20 9 4 / 42%));
+  color: var(--ink-dark);
+  font: inherit;
+  cursor: pointer;
+}
+
+.reel-play span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 999px;
+  background: var(--accent-amber);
+  font-size: 0.81rem;
+  font-weight: 700;
+}
+
+.reel-play:hover span {
+  background: #ffc37b;
+}
+
 .hero-reel video {
   display: block;
   width: 100%;
