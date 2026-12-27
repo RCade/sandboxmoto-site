@@ -647,6 +647,12 @@ h1 .accent-line {
   gap: clamp(14px, 1.5vw, 24px);
 }
 
+@media (min-width: 761px) {
+  .ride-choices { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ride-choice { grid-column: span 2; }
+  .ride-choice:nth-child(4) { grid-column-start: 2; grid-column-end: span 2; }
+}
+
 .ride-choice {
   position: relative;
   display: block;
