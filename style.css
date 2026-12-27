@@ -38,7 +38,6 @@
   --ink-sienna: #794319;
   --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-  --slide-duration: 6000ms;
 
   font-family: var(--font-sans);
   background-color: var(--bg-deep);
@@ -176,8 +175,7 @@ button:focus-visible {
 }
 
 .intro,
-.hero-reel,
-.gallery {
+.hero-reel {
   min-width: 0;
 }
 
@@ -318,6 +316,7 @@ h1 .accent-line {
 }
 
 .vehicle-chip {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 0.28rem;
@@ -348,7 +347,7 @@ h1 .accent-line {
 }
 
 .vehicle-chip:hover,
-.vehicle-chip.is-current {
+.vehicle-chip:focus-visible {
   color: var(--text-cream);
   background: rgba(255, 174, 82, 0.12);
 }
@@ -405,214 +404,6 @@ h1 .accent-line {
 .btn-ghost:hover {
   border-color: var(--accent-amber);
   color: var(--accent-amber);
-}
-
-/* Gallery below the gameplay reel */
-.gallery {
-  max-width: 960px;
-  margin: 0 auto clamp(34px, 4.8vw, 72px);
-  scroll-margin-top: 1rem;
-  position: relative;
-}
-
-.stage-frame {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  width: 100%;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #140904;
-  border: 1px solid rgba(255, 174, 82, 0.3);
-  box-shadow:
-    0 26px 64px rgba(0, 0, 0, 0.55),
-    0 0 80px rgba(255, 152, 43, 0.12);
-}
-
-.stage-frame img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  opacity: 0;
-  transform: scale(1.015);
-  transition: opacity 0.55s ease, transform 0.7s ease;
-  pointer-events: none;
-}
-
-.stage-frame img[hidden] {
-  display: block;
-}
-
-.stage-frame img.is-active {
-  opacity: 1;
-  transform: scale(1);
-  pointer-events: auto;
-  z-index: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stage-frame img {
-    transition: none;
-    transform: none;
-  }
-}
-
-.concept-badge {
-  position: absolute;
-  top: 0.85rem;
-  right: 0.85rem;
-  z-index: 3;
-  padding: 0.3rem 0.68rem;
-  border-radius: 999px;
-  background: rgba(24, 11, 5, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 248, 232, 0.18);
-  color: rgba(255, 248, 232, 0.86);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.stage-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem 0.15rem 0.7rem;
-}
-
-.caption-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.18rem;
-  min-width: 0;
-}
-
-.caption-block .vehicle {
-  color: var(--text-cream);
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.caption-block .slide-caption {
-  color: var(--text-muted);
-  font-size: 0.86rem;
-  line-height: 1.4;
-}
-
-.controls {
-  display: flex;
-  gap: 0.38rem;
-  flex-shrink: 0;
-}
-
-.controls[hidden],
-.showcase-tabs[hidden] {
-  display: none;
-}
-
-.controls button {
-  cursor: pointer;
-  background: rgba(45, 21, 10, 0.55);
-  border: 1px solid var(--rule-soft);
-  color: var(--text-muted);
-  border-radius: 8px;
-  min-width: 40px;
-  min-height: 38px;
-  padding: 0 0.75rem;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
-}
-
-.controls button:hover {
-  border-color: var(--accent-amber);
-  color: var(--accent-amber);
-  background: rgba(255, 174, 82, 0.1);
-}
-
-/* 5-Tab Segmented Showcase Bar */
-.showcase-tabs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  border: 1px solid var(--rule-soft);
-  border-radius: 10px;
-  overflow: hidden;
-  background: rgba(30, 14, 7, 0.75);
-}
-
-.tab {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.42rem;
-  padding: 0.82rem 0.55rem 0.9rem;
-  background: transparent;
-  border: 0;
-  border-right: 1px solid var(--rule-soft);
-  color: var(--text-muted);
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease;
-  white-space: nowrap;
-}
-
-.tab:last-child {
-  border-right: 0;
-}
-
-.tab:hover {
-  background: rgba(255, 174, 82, 0.07);
-  color: var(--text-cream);
-}
-
-.tab-num {
-  color: var(--accent-amber);
-  font-size: 0.74rem;
-  font-weight: 700;
-  opacity: 0.75;
-}
-
-.tab.is-active {
-  background: rgba(255, 174, 82, 0.11);
-  color: var(--text-cream);
-}
-
-.tab.is-active .tab-num {
-  opacity: 1;
-}
-
-.tab-bar {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 3px;
-  width: 100%;
-  background: var(--accent-amber);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.tab.is-active .tab-bar {
-  transform: scaleX(1);
-}
-
-.gallery.is-playing .tab.is-active .tab-bar {
-  animation: tabProgress var(--slide-duration) linear forwards;
-}
-
-@keyframes tabProgress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 
 /* Short rides */
@@ -882,22 +673,6 @@ footer {
   .launch-tagline {
     max-width: 52ch;
   }
-
-  .showcase-tabs {
-    display: flex;
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .showcase-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .tab {
-    flex: 1 0 auto;
-    padding: 0.78rem 0.95rem 0.85rem;
-  }
 }
 
 @media (max-width: 600px) {
@@ -928,16 +703,6 @@ footer {
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
-  }
-
-
-  .stage-meta {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .controls {
-    align-self: flex-end;
   }
 }
 
