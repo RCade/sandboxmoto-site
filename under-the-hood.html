@@ -38,7 +38,7 @@
       <div class="uth-jump-bar">
         <a class="uth-jump-pill" href="#telemetry">Game stats ↓</a>
         <a class="uth-jump-pill" href="#field-notes">Field Notes (1) ↓</a>
-        <span class="uth-snapshot-stamp">Refreshed December 26, 2026 · commit <code>d7b30bec</code></span>
+        <span class="uth-snapshot-stamp">Refreshed December 26, 2026 · commit <code>2232c08e</code></span>
       </div>
     </section>
 
@@ -52,7 +52,7 @@
       <div class="telemetry-grid">
         <article class="stat-card">
           <span class="stat-label">Changes saved in Git</span>
-          <span class="stat-value">2,940</span>
+          <span class="stat-value">2,941</span>
           <p class="stat-detail">An average of 55.5 commits a day over 53 days, starting November 4, 2026.</p>
         </article>
         <article class="stat-card">
@@ -158,7 +158,7 @@
             <rect x="841.4" y="116.6" width="11.7" height="75.4" rx="2" fill="url(#barPeak)"><title>Dec 23, 2026: 202 commits</title></rect>
             <rect x="857.6" y="74.0" width="11.7" height="118.0" rx="2" fill="url(#barPeak)"><title>Dec 24, 2026: 316 commits</title></rect>
             <rect x="873.8" y="30.3" width="11.7" height="161.7" rx="2" fill="url(#barPeak)"><title>Dec 25, 2026: 433 commits</title></rect>
-            <rect x="890.0" y="189.0" width="11.7" height="3.0" rx="2" fill="url(#barGlow)"><title>Dec 26, 2026: 8 commits</title></rect>
+            <rect x="890.0" y="188.6" width="11.7" height="3.4" rx="2" fill="url(#barGlow)"><title>Dec 26, 2026: 9 commits</title></rect>
             <text x="52.1" y="218" text-anchor="start" fill="#e2c3a2" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Nov 4</text>
             <text x="263.1" y="218" text-anchor="middle" fill="#e2c3a2" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Nov 17</text>
             <text x="474.0" y="218" text-anchor="middle" fill="#e2c3a2" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Nov 30</text>
@@ -239,9 +239,9 @@
             <p class="field-note-meta"><span class="note-tag">Controls</span><span>Entry #01</span><span>December 26, 2026</span></p>
             <h3 class="note-title" id="riding-with-virtual-handlebars-title"><a href="#riding-with-virtual-handlebars">Riding with Virtual Handlebars</a></h3>
           </header>
-          <p>Try something for me. Hold your hands out like you’re riding a dirt bike. Now give it a little gas.</p>
-          <p>Did you look down at your right hand?</p>
-          <p>Now pull up and back like you’re going to do a wheelie. Watch your wrists this time.</p>
+          <p>One of the things I find interesting about developing a VR motorcycle game is deciding how much of the experience we should try to reproduce.</p>
+          <p>When I’m riding in Sand Box Moto, I really don’t see the handlebars unless I look down. But I know where they are, and I have a pretty good idea of what should happen when I move them.</p>
+          <p>So how closely can we reproduce that experience with a couple of Quest controllers?</p>
           <figure class="note-video">
             <video muted loop playsinline controls preload="none" width="1280" height="720" poster="handlebars-demo-poster.webp" aria-label="A seated rider grips both controllers, rolls the right wrist, turns and leans, then pulls both hands up and back. The animated bike lifts its front wheel. The animation is silent." aria-describedby="riding-with-virtual-handlebars-video-caption">
               <source src="handlebars-demo.mp4" type="video/mp4">
@@ -249,20 +249,12 @@
             </video>
             <figcaption id="riding-with-virtual-handlebars-video-caption">We drew this 14-second animation to show how your hands move as you ride.</figcaption>
           </figure>
-          <h4>What did your left hand do?</h4>
-          <p>I know. The throttle’s on the right.</p>
-          <p>Here’s what we found. When you pull up on the bars, you can roll both wrists back a little. If we’re only watching your right hand, it looks like you just gave the bike more gas.</p>
-          <p>Well, I only wanted the front wheel a few inches off the sand.</p>
-          <p>So we started looking at what your <strong>right wrist does compared with your left</strong>. Roll them both back together by the same amount and the throttle stays right where it was. Roll just your right wrist back and you can give it some gas.</p>
-          <h4>How much is a little gas?</h4>
-          <p>With <strong>Virtual Handlebars</strong>, we give you <strong>8 degrees</strong> of wiggle room before the throttle starts to open. At <strong>35 degrees</strong> you’re wide open. Picture the minute hand on a clock moving from twelve to one. That’s 30 degrees. Now go just a little farther.</p>
-          <p>We can measure those angles all day. What I’d like to know is how easy it is for you to give the bike <em>just a little more gas</em>.</p>
-          <h4>Take it for a ride</h4>
-          <p>If you’re testing this with us, you’ll find <strong>Virtual Handlebars</strong> under <strong>Settings → Controls</strong>. Hold your hands where you want the bars and squeeze both grips.</p>
-          <p>Try bringing the front wheel up a few inches. Then see how gently you can put it back down. Could you do it twice in a row?</p>
-          <p>Everyone rides a little differently. That’s why we give you a choice. If you ride with the sticks, lean to steer or use one controller, I’d love to hear what feels right about that, too.</p>
-          <p><a href="mailto:support@sandboxmoto.com?subject=Virtual%20Handlebars">Drop me a note</a>. Tell me about one moment when the bike did exactly what you had in mind, or when it surprised you. What were you trying to do? I’d like to try it here, too.</p>
-          <p><strong>R.Cade</strong></p>
+          <p>One of the more interesting problems turned out to be the throttle.</p>
+          <p>When you pull back on the handlebars to do a wheelie, there’s a tendency to rotate both wrists. If all we had to go on was the rotation of your right wrist, we couldn’t tell how far the throttle was open.</p>
+          <p>We found that by comparing the rotation of your right wrist with your left, we could tell how much you were twisting the throttle as you pulled back on the bars.</p>
+          <p>I’m curious how this feels for others, particularly those of you who’ve spent some time on a motorcycle.</p>
+          <p>Does it feel natural? Is there something you’re expecting the bike to do that it isn’t doing?</p>
+          <p><strong>R.Cade</strong> · <a href="mailto:support@sandboxmoto.com?subject=Virtual%20Handlebars">Email me</a></p>
         </article>
       </div>
     </section>
