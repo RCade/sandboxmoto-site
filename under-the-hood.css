@@ -206,18 +206,7 @@
   color: rgba(255, 248, 232, 0.84);
 }
 
-/* Two-column APK budget + Engine spec sheet */
-.uth-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 1.15rem;
-  margin-top: 1.25rem;
-}
-
-.uth-split .uth-panel {
-  margin-top: 0;
-}
-
+/* Download size */
 .apk-bar {
   display: flex;
   height: 18px;
@@ -268,42 +257,6 @@
   font-weight: 700;
   color: var(--accent-amber);
   white-space: nowrap;
-}
-
-.spec-list {
-  margin: 0.4rem 0 0;
-  display: grid;
-  gap: 0.72rem;
-}
-
-.spec-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid rgba(135, 87, 55, 0.35);
-}
-
-.spec-row:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.spec-row dt {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.spec-row dd {
-  margin: 0;
-  text-align: right;
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: var(--text-cream);
 }
 
 /* Field Notes (Developer Blog) */
@@ -450,10 +403,6 @@
   .records-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .uth-split {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 600px) {
@@ -465,14 +414,5 @@
   .uth-snapshot-stamp {
     margin-left: 0;
     width: 100%;
-  }
-
-  .spec-row {
-    flex-direction: column;
-    gap: 0.18rem;
-  }
-
-  .spec-row dd {
-    text-align: left;
   }
 }
