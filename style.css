@@ -1053,14 +1053,8 @@ footer {
   background: var(--bg-surface);
 }
 
-.version-help h2 {
-  margin: 0 0 0.4rem;
-  font-size: 1.35rem;
-  letter-spacing: 0.02em;
-}
-
 .version-help p {
-  margin: 0;
+  margin: .65rem 0 0;
   font-size: 0.97rem;
   line-height: 1.55;
   color: var(--text-muted);
@@ -1111,6 +1105,18 @@ footer {
   line-height: 1.6;
   color: rgba(255, 248, 232, 0.92);
 }
+
+.changelog summary {
+  cursor: pointer;
+  color: var(--accent-amber);
+  font-weight: 700;
+}
+
+.release-more { border-top: 1px solid var(--rule-soft); }
+.release-more:first-of-type { margin-top: 1.25rem; }
+.release-more summary { padding: .9rem 0; }
+.release-more[open] { padding-bottom: 1rem; }
+.release-more h3:first-of-type { margin-top: .25rem; }
 
 .release h3 {
   margin: 1.5rem 0 0.5rem;
