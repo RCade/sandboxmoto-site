@@ -1,13 +1,13 @@
 {
-  "generatedFrom": "0e2a354f",
+  "generatedFrom": "d7b30bec",
   "telemetry": {
     "git": {
-      "totalCommits": 2954,
+      "totalCommits": 2940,
       "startDate": "2026-11-04",
       "latestDate": "2026-12-26",
       "elapsedDays": 53,
-      "avgCommitsPerDay": 55.7,
-      "headShort": "0e2a354f",
+      "avgCommitsPerDay": 55.5,
+      "headShort": "d7b30bec",
       "windows": {
         "24h": {
           "commits": 486,
@@ -16,22 +16,22 @@
           "ratePerHour": 20.2
         },
         "48h": {
-          "commits": 765,
+          "commits": 763,
           "start": "2026-12-23",
           "end": "2026-12-25",
           "ratePerHour": 15.9
         },
         "72h": {
-          "commits": 965,
+          "commits": 954,
           "start": "2026-12-23",
           "end": "2026-12-26",
-          "ratePerHour": 13.4
+          "ratePerHour": 13.2
         },
         "7d": {
-          "commits": 1330,
+          "commits": 1316,
           "start": "2026-12-19",
           "end": "2026-12-26",
-          "ratePerHour": 7.9
+          "ratePerHour": 7.8
         }
       },
       "daily": [
@@ -233,7 +233,7 @@
         },
         {
           "date": "2026-12-23",
-          "commits": 206
+          "commits": 202
         },
         {
           "date": "2026-12-24",
@@ -241,11 +241,11 @@
         },
         {
           "date": "2026-12-25",
-          "commits": 436
+          "commits": 433
         },
         {
           "date": "2026-12-26",
-          "commits": 15
+          "commits": 8
         }
       ]
     },
@@ -272,20 +272,6 @@
       "date": "2026-12-26",
       "tag": "Controls",
       "url": "https://sandboxmoto.com/under-the-hood.html#riding-with-virtual-handlebars"
-    },
-    {
-      "slug": "fifty-days-to-a-90hz-desert",
-      "title": "How far can you ride in 11 milliseconds?",
-      "date": "2026-12-25",
-      "tag": "Development",
-      "url": "https://sandboxmoto.com/under-the-hood.html#fifty-days-to-a-90hz-desert"
-    },
-    {
-      "slug": "going-with-what-we-remembered",
-      "title": "How 64 square miles of desert fit in about 32 MB",
-      "date": "2026-12-16",
-      "tag": "World design",
-      "url": "https://sandboxmoto.com/under-the-hood.html#going-with-what-we-remembered"
     }
   ]
 }

@@ -373,6 +373,11 @@
   color: var(--accent-amber);
 }
 
+.field-note p a {
+  color: var(--accent-amber);
+  text-underline-offset: .2em;
+}
+
 .field-note p {
   margin: 0.95rem 0 0;
   max-width: 72ch;
