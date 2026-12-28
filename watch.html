@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e0e07">
+  <meta name="description" content="Watch 30 seconds of Sand Box Moto gameplay on Meta Quest. 64 square miles of open desert — dirt bike, dune buggy, and water bike.">
+  <title>Watch · Sand Box Moto on Meta Quest</title>
+  <meta property="og:type" content="video.other">
+  <meta property="og:url" content="https://sandboxmoto.com/watch.html">
+  <meta property="og:title" content="Sand Box Moto · 30-Second Gameplay">
+  <meta property="og:description" content="64 square miles of open desert on Meta Quest. Solo riding, no ads, 100% offline.">
+  <meta property="og:image" content="https://sandboxmoto.com/social-card.webp">
+  <meta property="og:video" content="https://sandboxmoto.com/sand-box-moto-30.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1920">
+  <meta property="og:video:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="sand-box-moto-poster.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .watch-page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(22px, 3.5vw, 44px) 0 clamp(32px, 5vw, 60px);
+    }
+    .watch-stage {
+      margin: 0;
+    }
+    .watch-stage video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #140904;
+      border-radius: 14px;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.55);
+    }
+    .watch-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      margin-top: 1.15rem;
+    }
+    .watch-meta h1 {
+      display: block;
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    }
+    .watch-meta p {
+      margin: 0.3rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="mark" href="./" aria-label="Sand Box Moto home">
+      <img src="logo.webp" width="1017" height="359" alt="Sand Box Moto">
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a class="nav-link" href="./">Home</a>
+      <a class="nav-link" href="changelog.html">Updates</a>
+      <a class="nav-link" href="under-the-hood.html">Under the Hood</a>
+    </nav>
+  </header>
+
+  <main class="watch-page">
+    <figure class="watch-stage">
+      <video controls playsinline preload="metadata" width="1920" height="1080"
+             poster="sand-box-moto-poster.webp" src="sand-box-moto-30.mp4">
+        <a href="sand-box-moto-30.mp4">Watch Sand Box Moto gameplay (30 seconds)</a>
+      </video>
+      <figcaption class="watch-meta">
+        <div>
+          <h1>Sand Box Moto · 30 seconds</h1>
+          <p>64 square miles of open desert on Meta Quest. Solo riding, no ads, 100% offline.</p>
+        </div>
+        <a class="btn-ghost" href="./">More clips &amp; info →</a>
+      </figcaption>
+    </figure>
+  </main>
+
+  <footer>
+    <span class="footer-brand">Sand Box Moto · No Lobby Games · Meta Quest</span>
+    <span class="footer-links"><a href="./">Home</a><a href="changelog.html">Updates</a><a href="under-the-hood.html">Under the Hood</a><a href="privacy.html">Privacy Policy</a><a href="mailto:support@sandboxmoto.com">Support</a><span>© 2026</span></span>
+  </footer>
+</body>
+</html>
