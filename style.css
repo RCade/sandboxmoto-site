@@ -137,11 +137,19 @@ button:focus-visible {
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--text-muted);
-  transition: color 0.18s ease;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
 }
 
 .nav-link:hover {
   color: var(--text-cream);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--text-cream);
+  border-bottom-color: var(--accent-amber);
 }
 
 .nav-pill {
@@ -259,6 +267,10 @@ button:focus-visible {
   border-radius: 50%;
   background: var(--accent-amber);
   box-shadow: 0 0 10px var(--accent-amber);
+}
+
+.intro .platform {
+  margin-bottom: 0.65rem;
 }
 
 .platform {
@@ -639,13 +651,6 @@ h1 .accent-line {
   .after-ride { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 600px) {
-  .home-header .topnav { display: flex; }
-  .home-header .topnav > :is([href="#world"], .nav-pill) { display: none; }
-  .home-header .nav-link { font-size: .75rem; letter-spacing: .04em; text-align: right; }
-  .home-header .mark img { width: min(40vw, 9.5rem); }
-}
-
 footer {
   display: flex;
   justify-content: space-between;
@@ -673,7 +678,6 @@ footer {
   .pitch {
     max-width: 54ch;
   }
-
 }
 
 @media (max-width: 820px) {
@@ -689,10 +693,20 @@ footer {
 @media (max-width: 600px) {
   .topbar {
     padding: 1.05rem 0;
+    gap: 0.75rem;
+  }
+
+  .mark img {
+    width: min(36vw, 8.75rem);
   }
 
   .topnav {
-    display: none;
+    gap: 0.75rem;
+  }
+
+  .nav-link {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
   }
 
   h1 {
@@ -890,24 +904,26 @@ footer {
 
 .changelog summary {
   cursor: pointer;
-  color: var(--accent-amber);
-  font-weight: 700;
+  color: var(--text-cream);
 }
 
-.release-more { border-top: 1px solid var(--rule-soft); }
-.release-more:first-of-type { margin-top: 1.25rem; }
-.release-more summary { padding: .9rem 0; }
-.release-more[open] { padding-bottom: 1rem; }
-.release-more h3:first-of-type { margin-top: .25rem; }
+.changelog summary:hover {
+  color: var(--accent-amber);
+}
+
+.release-more:first-of-type { margin-top: 1.4rem; }
+.release-more summary { padding: 0.22rem 0; }
+.release-more[open] { padding-bottom: 0.6rem; }
+.release-more h3:first-of-type { margin-top: 0.65rem; }
 
 .release h3 {
-  margin: 1.5rem 0 0.5rem;
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--accent-amber);
+  margin: 1.25rem 0 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--text-muted);
 }
 
 .release ul {
