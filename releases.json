@@ -1,14 +1,23 @@
 {
   "latest": {
-    "version": "0.1.0",
-    "name": "Alpha 0.1.0",
-    "versionCode": 1,
-    "date": "2026-12-16",
-    "tag": "alpha-0.1.0",
+    "version": "0.2.2",
+    "name": "Alpha 0.2.2",
+    "versionCode": 2,
+    "date": "2026-12-27",
+    "tag": "alpha-0.2.2",
     "channel": "Private Alpha",
-    "url": "https://sandboxmoto.com/changelog.html#alpha-0.1.0"
+    "url": "https://sandboxmoto.com/changelog.html#alpha-0.2.2"
   },
   "releases": [
+    {
+      "version": "0.2.2",
+      "name": "Alpha 0.2.2",
+      "versionCode": 2,
+      "date": "2026-12-27",
+      "tag": "alpha-0.2.2",
+      "channel": "Private Alpha",
+      "url": "https://sandboxmoto.com/changelog.html#alpha-0.2.2"
+    },
     {
       "version": "0.1.0",
       "name": "Alpha 0.1.0",
